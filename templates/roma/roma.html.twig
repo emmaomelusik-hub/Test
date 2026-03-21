@@ -1,0 +1,90 @@
+{% extends 'base.html.twig'  %}
+
+{% block body %}
+
+<style>
+
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+    th, td {
+
+        padding: 5px;
+        text-align: left;
+    }
+
+
+</style>
+
+<p>
+Hello Emma. Number - {{ number }}.
+</p>
+
+<p>
+{% if number > 50 %}
+У вас номер больше чем 50
+</p>
+
+<p>
+{% else %}
+У вас номер меньше чем 50
+</p>
+
+{% endif %}
+
+
+{#    <table>#}
+{#        <thead>#}
+{#        <tr>#}
+{#            {% for key in family|keys %}#}
+{#                <th>{{ key }}</th>#}
+{#            {% endfor %}#}
+{#        </tr>#}
+{#        </thead>#}
+{#        <tbody>#}
+{#        {% set maxRows = 0 %}#}
+{#        {% for values in family %}#}
+{#            {{ dump(values) }}<br>#}
+{#            {% if values|length > maxRows %}#}
+{#                {{ dump(values|length) }}#}
+{#                {% set maxRows = values|length %}#}
+{#            {% endif %}#}
+{#        {% endfor %}#}
+{#        {% for i in 0..maxRows - 1 %}#}
+{#            <tr>#}
+{#                {% for key in family|keys %}#}
+{#                    <td>{{ family[key][i] ?? '-' }}</td>#}
+{#                {% endfor %}#}
+{#            </tr>#}
+{#        {% endfor %}#}
+{#        </tbody>#}
+{#    </table>#}
+
+        <table>
+            <thead>
+            <tr>
+                <th>name</th>
+                <th>age</th>
+                <th>gender</th>
+                <th>city</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for oneLevel, key in family  %}
+                <tr>
+                        <td>{{ key.name }}</td>
+                        <td>{{ key.age}}</td>
+                        <td>{{ key.gender}}</td>
+                        <td>{{ key.city }}</td>
+                </tr>
+            {% endfor %}
+
+            </tbody>
+        </table>
+
+    <img src="{{ asset("images/Без названия.jpeg") }}" alt=''>
+    <br>
+
+    <a href='https://ru.freepik.com/photos'>link</a>
+{% endblock body %}

@@ -1,0 +1,54 @@
+
+{#существует фунция form(здесь передаем переменную с формой т.е нашу form)#}
+{#{{ form(form) }}#}
+
+{#{{ form_start(form) }}#}
+{# {{ form_row(form.name) }}#}
+{#{{ form_end(form) }}#}
+{#позволяет выводить, то что хочешь и как хочешь с помощью такой формы#}
+{% extends 'base.html.twig' %}
+{% block body %}
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 400px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+    </style>
+
+{% if success is defined %}
+
+    Gracias!
+
+    <a href="{{ path('contact') }}">  Вернуться обратно к форме</a>
+
+{% else %}
+    <div class="form">
+
+    {{ form_start(form) }}
+
+        {{ form_row(form.name) }}<br>
+        {{ form_row(form.email) }}<br>
+        {{ form_row(form.message) }}<br>
+        <button type="submit" class="btn btn-primary">SEND</button>
+
+    {{ form_end(form) }}
+    </div>
+{% endif %}
+
+{% endblock %}

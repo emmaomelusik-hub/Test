@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Вход в аккаунт
+{% endblock %}
+
+{% block body %}
+
+    <div class="text-center">
+        <h1>Вход в аккаунт</h1>
+    </div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-3">
+                {{ form_start(form, {'attr': {'style': 'width: 300px' },  'method': 'POST'}) }}
+                {{ form_rest(form) }}
+                <button type="submit" class="btn btn-success">
+                    Войти
+                </button>
+
+            </div>
+        </div>
+    </div>
+    <div>
+    <a href="{{ path( 'registrationUser') }}" class="link-danger link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+        Зарегистрироваться
+    </a>
+    </div>
+
+    <a href="{{ path( 'all_books') }}" class="link-success link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+       Посмотреть книги не входя в аккаунт
+    </a>
+
+
+{% endblock %}
